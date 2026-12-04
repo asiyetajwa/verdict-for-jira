@@ -1,5 +1,5 @@
 // Development-only admin web trigger: seeds the Tally demo project on the live site, runs one verdict, and runs the
-// evaluation through the deployed app (the model via the Forge LLM API, on live Jira context). It refuses to run unless
+// evaluation through the deployed app (the model on live Jira context). It refuses to run unless
 // the environment variable VERDICT_ADMIN is "on", which is set in the development environment only.
 //   ?job=seed&from=1&to=10    create issues TAL-from..to (sequential, so logical and real keys match)
 //   ?job=setup                project, resolutions, Confluence space and decision pages

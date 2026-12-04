@@ -14,7 +14,7 @@ import { buildContext, postComment, resolveLive, setIssueProperty } from './jira
 import { modelDecider } from './model';
 import { forgeStore, nextAttempt, resetAttempts, signingKeys } from './store';
 
-export const DECIDED_BY_MODEL = 'the model, through the Forge LLM API';
+export const DECIDED_BY_MODEL = 'the model';
 export const DECIDED_BY_AGENT = 'the Verdict Rovo agent';
 
 const liveResolver: Resolver = (e) => resolveLive(e.cite.kind, e.cite.id);

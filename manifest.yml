@@ -64,10 +64,6 @@ modules:
         function: ui-fn
       title: Verdict Log
       icon: resource:static;icon.svg
-  llm:
-    - key: verdict-llm
-      model:
-        - claude
   trigger:
     - key: verdict-label-trigger
       function: label-fn
@@ -127,3 +123,9 @@ permissions:
   content:
     styles:
       - unsafe-inline
+  external:
+    fetch:
+      backend:
+        - address: aiplatform.googleapis.com
+          category: analytics
+          inScopeEUD: true

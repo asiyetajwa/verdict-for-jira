@@ -2,7 +2,7 @@
 
 Verdict makes one call on a Jira issue: **Duplicate**, **Ready to Build**, **Blocked** or **Risky**. Every reason is cited to a real object, every citation is checked in code before anything is posted, and every verdict ends with a signed receipt the team can verify.
 
-Built on Atlassian Forge for Codegeist 2026 (Apps for Software Teams). It runs on Atlassian: the model is called through the Forge LLM API, and receipts live in Forge storage.
+Built on Atlassian Forge for Codegeist 2026 (Apps for Software Teams). The model is a Gemini model on Google Cloud's Vertex AI, called over Forge's declared egress; receipts live in Forge storage.
 
 ## Why we built it
 
@@ -24,7 +24,7 @@ So we built the tool we wanted: one call per issue, every reason cited to someth
    - linked pull requests, from the Teamwork Graph;
    - the most similar issues in the project.
 2. **Checks the facts in code first (the evidence floor).** An open blocker, an explicit duplicate link, a reverted precedent and missing acceptance criteria are computed in code, before the model is involved. The floor decides which calls are allowed. The model can add judgement, such as a decision page that contradicts the issue or a duplicate worded differently, but it can never call an issue Ready while a blocker is open.
-3. **Asks the model for one call**, through the Forge LLM API, as a structured tool call with cited evidence.
+3. **Asks the model for one call**, as a structured function call with cited evidence.
 4. **Runs the citation check.** Each citation must resolve to an object Verdict actually read and can open now, and what it asserts about that object must be true (open, done, blocker, duplicate, reverted, decision). Any issue key the wording mentions must be one Verdict read. A proposal that fails gets one retry with the failures fed back. If it still fails, the posted call is Risky, with the reason stated.
 5. **Signs a receipt and posts the comment.**
    - The verdict body is hashed (SHA-256 over canonical JSON) and signed with Ed25519.

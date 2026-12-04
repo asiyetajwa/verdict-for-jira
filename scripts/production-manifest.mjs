@@ -1,5 +1,5 @@
 // Writes the production manifest: manifest.yml without the development-only admin web trigger and the scopes that
-// only seeding needs. The production app keeps the smallest permissions and stays eligible for Runs on Atlassian.
+// only seeding needs. The production app keeps the smallest permissions.
 //   node scripts/production-manifest.mjs <out-dir>
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
