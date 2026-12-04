@@ -60,8 +60,8 @@ All runs went through the deployed app on a Jira Cloud site (`eval/results.json`
 | Rules only, full context | 26/40 | 0/10 | 9/10 | 10/10 | 7/10 |
 | The model, issue text alone | 15/40 | 0/10 | 10/10 | 0/10 | 5/10 |
 
-- With full context, all 96 of the model's citations resolved, and it never called a false duplicate (5 of 5 duplicate calls were right).
-- An earlier run on the same day scored 35, 16 and 26. Expect about one issue of difference between runs.
+- With full context, all 44 of the model's citations resolved, and it never called a false duplicate (5 of 5 duplicate calls were right).
+- The previous run, on an earlier model, scored the same 34, 15 and 26; one before that scored 35, 16 and 26. Expect about one issue of difference between runs.
 - The gap between full context and the issue text alone is what the context is worth.
 - Duplicates worded very differently remain the hardest case. There the model chose Risky rather than force a Duplicate call.
 - The evaluation set and the similarity thresholds were made by the same team, so the rules-only row is a best case for rules.
@@ -76,7 +76,7 @@ Production install link: see the Devpost submission. Verdict needs Jira and Conf
 
 ```bash
 npm install
-npm run check                       # typecheck, 16 tests, UI build
+npm run check                       # typecheck, 20 tests, UI build
 npm run preview                     # the panel and log with a local stand-in for Forge
 node scripts/production-manifest.mjs  # production app without the development-only admin trigger
 ```
