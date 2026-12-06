@@ -1,11 +1,12 @@
 {
- "run": "2026-11-23, Verdict for Jira development install on a Jira Cloud site, 40 seeded issues with known answers (seed/dataset.ts), the code in this commit",
+ "run": "2026-12-04, Verdict for Jira development install on a Jira Cloud site (new app in its own developer space), 40 seeded issues with known answers (seed/dataset.ts), the code in this commit",
+ "model": "gemini-3.1-pro-preview",
  "modes": {
-  "model": "the model through the Forge LLM API, with the full context Verdict gathers",
+  "model": "the model (Gemini on Vertex AI, gemini-3.1-pro-preview), with the full context Verdict gathers",
   "model-text": "the same model given the issue text alone",
   "rules": "the evidence floor alone, no model"
  },
- "variance": "An earlier run on the same day, before the prompt asked for page titles in prose, scored model 35/40, model-text 16/40, rules 26/40. Expect about one issue of difference between runs.",
+ "variance": "The previous run (2026-11-23, an earlier model through the Forge LLM API) scored the same: model 34/40, model-text 15/40, rules 26/40. An earlier run that day scored 35, 16 and 26. Expect about one issue of difference between runs.",
  "results": {
   "model-text": {
    "n": 40,
@@ -17,10 +18,10 @@
     "RISKY": "5/10"
    },
    "duplicatePrecision": "none predicted",
-   "citationsResolved": "41/41",
+   "citationsResolved": "40/40",
    "fellBack": 0,
    "retried": 0,
-   "medianSeconds": 3.3,
+   "medianSeconds": 9.1,
    "misses": [
     "TAL-41 expected DUPLICATE, got READY",
     "TAL-42 expected DUPLICATE, got READY",
@@ -59,14 +60,14 @@
     "RISKY": "10/10"
    },
    "duplicatePrecision": "5/5",
-   "citationsResolved": "96/96",
+   "citationsResolved": "44/44",
    "fellBack": 0,
    "retried": 0,
-   "medianSeconds": 4.5,
+   "medianSeconds": 10.5,
    "misses": [
     "TAL-41 expected DUPLICATE, got RISKY",
     "TAL-43 expected DUPLICATE, got RISKY",
-    "TAL-44 expected DUPLICATE, got RISKY",
+    "TAL-45 expected DUPLICATE, got RISKY",
     "TAL-47 expected DUPLICATE, got RISKY",
     "TAL-48 expected DUPLICATE, got READY",
     "TAL-73 expected READY, got RISKY"
@@ -85,7 +86,7 @@
    "citationsResolved": "41/41",
    "fellBack": 0,
    "retried": 0,
-   "medianSeconds": 0.7,
+   "medianSeconds": 0.9,
    "misses": [
     "TAL-41 expected DUPLICATE, got RISKY",
     "TAL-42 expected DUPLICATE, got READY",

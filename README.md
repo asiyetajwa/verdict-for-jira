@@ -60,8 +60,8 @@ All runs went through the deployed app on a Jira Cloud site (`eval/results.json`
 | Rules only, full context | 26/40 | 0/10 | 9/10 | 10/10 | 7/10 |
 | The model, issue text alone | 15/40 | 0/10 | 10/10 | 0/10 | 5/10 |
 
-- With full context, all 96 of the model's citations resolved, and it never called a false duplicate (5 of 5 duplicate calls were right).
-- An earlier run on the same day scored 35, 16 and 26. Expect about one issue of difference between runs.
+- With full context, all 44 of the model's citations resolved, and it never called a false duplicate (5 of 5 duplicate calls were right).
+- The previous run, on an earlier model, scored the same 34, 15 and 26; one before that scored 35, 16 and 26. Expect about one issue of difference between runs.
 - The gap between full context and the issue text alone is what the context is worth.
 - Duplicates worded very differently remain the hardest case. There the model chose Risky rather than force a Duplicate call.
 - The evaluation set and the similarity thresholds were made by the same team, so the rules-only row is a best case for rules.
@@ -70,13 +70,15 @@ Offline, the rules baseline runs without Atlassian: `npm run eval`.
 
 ## Install
 
-Production install link: see the Devpost submission. Verdict needs Jira and Confluence on the same site, and Rovo for the chat agent.
+**[Install Verdict for Jira](https://developer.atlassian.com/console/install/045cc2f3-2cac-4824-948d-51e39d466311?signature=AYABeCix1UQ%2Ft5em7aetSpVCbTQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBqaJJeu89wYe3Fh7XuelO%2BQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDFsoxCWFkQCdoiLI9gIBEIA7SsrAH%2FrEqYBIbZRHv2DAnmWm5TGiatJFg823Ycp%2FbUBe70TiDPYUpnMIdHs4X2WD99bkNXCHImAiHrcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH09qUWk%2B2CIta5uSuzsJfnAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMZ5RY27aYXEQuoSqmAgEQgDvlTYgAsRsauuVStsI%2FNv76%2BGWEHV%2FZ3DsT06hGNeBAoMBr7jYVLjOr1jrqrJj%2FkG41E0O2g6HQWQbxkwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbd37tXF7sJRX17Oi6UdF%2FoAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAywuZyBconyg7Ddwd8CARCAO6HK2BSt2K7EuBzK1DyrisNf2GAVVI%2FcnQDcpS6x9o43%2Bg%2FH1nyE7uA4mlXmgcer9opb%2FmWByelb3t7XAgAAAAAMAAAQAAAAAAAAAAAAAAAAABRgnU8qvktRL26mMBbTMa3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIqtIW8jY9PJv1Q4HzxtU84HkeJ8Y%2BBeVMFNIgQkZQPubB5b%2FSqoyq%2B9KSDXlGEzVPdv7S4CkQ7k0jZmmH4lqMn%2FgM%3D&product=jira)**
+
+Then **[Install It in Confluence](https://developer.atlassian.com/console/install/045cc2f3-2cac-4824-948d-51e39d466311?signature=AYABeCix1UQ%2Ft5em7aetSpVCbTQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBqaJJeu89wYe3Fh7XuelO%2BQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDFsoxCWFkQCdoiLI9gIBEIA7SsrAH%2FrEqYBIbZRHv2DAnmWm5TGiatJFg823Ycp%2FbUBe70TiDPYUpnMIdHs4X2WD99bkNXCHImAiHrcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH09qUWk%2B2CIta5uSuzsJfnAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMZ5RY27aYXEQuoSqmAgEQgDvlTYgAsRsauuVStsI%2FNv76%2BGWEHV%2FZ3DsT06hGNeBAoMBr7jYVLjOr1jrqrJj%2FkG41E0O2g6HQWQbxkwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbd37tXF7sJRX17Oi6UdF%2FoAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAywuZyBconyg7Ddwd8CARCAO6HK2BSt2K7EuBzK1DyrisNf2GAVVI%2FcnQDcpS6x9o43%2Bg%2FH1nyE7uA4mlXmgcer9opb%2FmWByelb3t7XAgAAAAAMAAAQAAAAAAAAAAAAAAAAABRgnU8qvktRL26mMBbTMa3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIqtIW8jY9PJv1Q4HzxtU84HkeJ8Y%2BBeVMFNIgQkZQPubB5b%2FSqoyq%2B9KSDXlGEzVPdv7S4CkQ7k0jZmmH4lqMn%2FgM%3D&product=confluence)** on the same site, so Verdict can read and cite your decision pages. Rovo is needed for the chat agent.
 
 ## Develop
 
 ```bash
 npm install
-npm run check                       # typecheck, 16 tests, UI build
+npm run check                       # typecheck, 20 tests, UI build
 npm run preview                     # the panel and log with a local stand-in for Forge
 node scripts/production-manifest.mjs  # production app without the development-only admin trigger
 ```

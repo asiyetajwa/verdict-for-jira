@@ -102,7 +102,7 @@ resources:
   - key: prompts
     path: prompts
 app:
-  id: ari:cloud:ecosystem::app/81548bf9-8ca3-4b03-8783-53726dd176ef
+  id: ari:cloud:ecosystem::app/045cc2f3-2cac-4824-948d-51e39d466311
   runtime:
     name: nodejs22.x
 permissions:
