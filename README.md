@@ -2,7 +2,7 @@
 
 Verdict makes one call on a Jira issue: **Duplicate**, **Ready to Build**, **Blocked** or **Risky**. Every reason is cited to a real object, every citation is checked in code before anything is posted, and every verdict ends with a signed receipt the team can verify.
 
-Built on Atlassian Forge for Codegeist 2026 (Apps for Software Teams). The model is called over Forge's declared egress, with no Forge LLM calls and no Forge LLM bill; receipts live in Forge storage.
+Built on Atlassian Forge for Codegeist 2026 (Apps for Software Teams). The model is called over Forge's declared egress; receipts live in Forge storage.
 
 ## Why we built it
 
