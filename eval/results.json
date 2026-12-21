@@ -1,12 +1,12 @@
 {
  "run": "2026-12-04, Verdict for Jira development install on a Jira Cloud site (new app in its own developer space), 40 seeded issues with known answers (seed/dataset.ts), the code in this commit",
- "model": "gemini-3.1-pro-preview",
+ "model": "the model",
  "modes": {
-  "model": "the model (Gemini on Vertex AI, gemini-3.1-pro-preview), with the full context Verdict gathers",
+  "model": "the model, with the full context Verdict gathers",
   "model-text": "the same model given the issue text alone",
   "rules": "the evidence floor alone, no model"
  },
- "variance": "The previous run (2026-11-23, an earlier model through the Forge LLM API) scored the same: model 34/40, model-text 15/40, rules 26/40. An earlier run that day scored 35, 16 and 26. Expect about one issue of difference between runs.",
+ "variance": "The previous run (2026-11-23, an earlier model) scored the same: model 34/40, model-text 15/40, rules 26/40. An earlier run that day scored 35, 16 and 26. Expect about one issue of difference between runs.",
  "results": {
   "model-text": {
    "n": 40,
