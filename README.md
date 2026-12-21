@@ -39,7 +39,6 @@ So we built the tool we wanted: one call per issue, every reason cited to someth
 - **Label trigger:** add the label `verdict` to an issue.
 - **Verdict Log:** a project page with every receipt, the chain check, calls by kind, and how often people agreed.
 
-Assigning an issue to a Forge Rovo agent is not documented, so Verdict does not depend on assignment.
 
 ## Evaluation
 
@@ -66,7 +65,7 @@ All runs went through the deployed app on a Jira Cloud site (`eval/results.json`
 - Duplicates worded very differently remain the hardest case. There the model chose Risky rather than force a Duplicate call.
 - The evaluation set and the similarity thresholds were made by the same team, so the rules-only row is a best case for rules.
 
-Offline, the rules baseline runs without Atlassian: `npm run eval`.
+The rules baseline also runs offline: `npm run eval`.
 
 ## Install
 
@@ -80,7 +79,7 @@ Then **[Install It in Confluence](https://developer.atlassian.com/console/instal
 npm install
 npm run check                       # typecheck, 20 tests, UI build
 npm run preview                     # the panel and log with a local stand-in for Forge
-node scripts/production-manifest.mjs  # production app without the development-only admin trigger
+node scripts/production-manifest.mjs  # production manifest for the deployed app
 ```
 
 - `src/core/` is the platform-independent engine: the evidence floor, similarity, the citation check, receipts, the comment, and the prompt.
